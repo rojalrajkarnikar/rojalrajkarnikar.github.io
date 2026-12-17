@@ -49,7 +49,7 @@ interface GalleryItem {
 }
 
 const VIDEO_URL = './hero-character.mp4';
-const CONTACT_EMAIL = 'rajkarnikar.rojal@gmail.com';
+const WEB3FORMS_ACCESS_KEY = '8609669a-7d94-4749-af4a-b3c81806b0c5';
 const PREV_PORTFOLIO_URL = 'https://rojalrajkarnikar.github.io/rojal.github.io';
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
@@ -762,6 +762,7 @@ export default function App() {
   const [contactTopic, setContactTopic] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
   const [contactError, setContactError] = useState<string | null>(null);
 
   const [toast, setToast] = useState<string | null>(null);
@@ -908,22 +909,39 @@ export default function App() {
     e.target.value = '';
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
       setContactError('Please fill in your name, email, and message.');
       return;
     }
     setContactError(null);
-    setContactSubmitted(true);
-    showToast('Ready to send');
+    setContactSending(true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          subject: `${contactTopic ? contactTopic + ' - ' : ''}Portfolio inquiry from ${contactName.trim()}`,
+          topic: contactTopic || 'Not specified',
+          message: contactMessage.trim(),
+          from_name: 'Rojal Rajkarnikar Portfolio',
+          botcheck: '',
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) throw new Error('send failed');
+      setContactSubmitted(true);
+      showToast('Message sent');
+    } catch {
+      setContactError('Something went wrong sending your message. Please try again, or reach out on LinkedIn.');
+    } finally {
+      setContactSending(false);
+    }
   };
-
-  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `${contactTopic ? contactTopic + ' - ' : ''}Inquiry from ${contactName}`
-  )}&body=${encodeURIComponent(
-    `Name: ${contactName}\nContact: ${contactEmail}\n\n${contactMessage}`
-  )}`;
 
   const filteredTimeline =
     timelineFilter === 'All'
@@ -1636,16 +1654,9 @@ export default function App() {
                   Thanks, {contactName}.
                 </h3>
                 <p className="mb-7 max-w-md text-[15px] text-white/65">
-                  Your message is ready to send directly from your email app.
+                  Your message has been sent. I’ll get back to you soon.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm text-[#161616] transition-opacity hover:opacity-85"
-                  >
-                    <span>Open email app</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
                   <button
                     type="button"
                     onClick={() => {
@@ -1731,9 +1742,10 @@ export default function App() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-3 rounded-full bg-white/85 px-7 py-3.5 text-[14px] text-[#161616] transition-colors hover:bg-white"
+                  disabled={contactSending}
+                  className="inline-flex items-center gap-3 rounded-full bg-white/85 px-7 py-3.5 text-[14px] text-[#161616] transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60"
                 >
-                  <span>Send message</span>
+                  <span>{contactSending ? 'Sending…' : 'Send message'}</span>
                   <span aria-hidden="true">↗</span>
                 </button>
               </form>
