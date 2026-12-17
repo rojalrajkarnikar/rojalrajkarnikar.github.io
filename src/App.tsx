@@ -1104,7 +1104,7 @@ export default function App() {
           preload="auto"
           poster="./hero-poster.jpg"
           onSeeked={handleSeeked}
-          className="absolute inset-0 z-0 h-full w-full object-cover"
+          className="absolute inset-0 z-0 hidden h-full w-full object-cover md:block"
           style={{ objectPosition: '78% center', willChange: 'transform' }}
         />
         <div
