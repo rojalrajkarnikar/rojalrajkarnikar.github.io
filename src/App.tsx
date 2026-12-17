@@ -1622,8 +1622,6 @@ export default function App() {
               A campaign, an analytics project, or a role you have in mind. Send a note.
             </p>
             <p className="mb-10 text-[14px] leading-relaxed text-white/70">
-              San Carlos, California
-              <br />
               <a href="tel:+13142994880" className="underline underline-offset-4 hover:text-white">314-299-4880</a>
               {' · '}
               <a href="mailto:rajkarnikar.rojal@gmail.com" className="underline underline-offset-4 hover:text-white">rajkarnikar.rojal@gmail.com</a>
