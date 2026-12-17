@@ -849,9 +849,8 @@ export default function App() {
     };
 
     const onMouse = (e: MouseEvent) => applyX(e.clientX);
-    const onTouch = (e: TouchEvent) => {
-      if (e.touches.length > 0) applyX(e.touches[0].clientX);
-    };
+    // No touch scrubbing: on phones, seeking during scroll makes iOS blank
+    // the video frame, so the character appears to disappear. Mouse only.
     const onMeta = () => {
       targetTimeRef.current = video.currentTime || 0;
       smoothedTimeRef.current = targetTimeRef.current;
@@ -859,15 +858,11 @@ export default function App() {
 
     video.addEventListener('loadedmetadata', onMeta);
     window.addEventListener('mousemove', onMouse, { passive: true });
-    window.addEventListener('touchstart', onTouch, { passive: true });
-    window.addEventListener('touchmove', onTouch, { passive: true });
     rafRef.current = window.requestAnimationFrame(tick);
 
     return () => {
       video.removeEventListener('loadedmetadata', onMeta);
       window.removeEventListener('mousemove', onMouse);
-      window.removeEventListener('touchstart', onTouch);
-      window.removeEventListener('touchmove', onTouch);
       if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
@@ -1094,6 +1089,13 @@ export default function App() {
           background: 'linear-gradient(90deg, #621017 0%, #8e1920 55%, #a12026 100%)',
         }}
       >
+        <img
+          src="./hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+          style={{ objectPosition: '78% center' }}
+        />
         <video
           ref={videoRef}
           src={VIDEO_URL}
