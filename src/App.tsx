@@ -534,7 +534,7 @@ function TravelMapsSection({
               setMapMode('world');
               setSelectedId('250');
             }}
-            className={`rounded-full px-4 py-1.5 text-[12px] transition-colors ${
+            className={`min-h-[36px] rounded-full px-4 py-1.5 text-[12px] transition-colors ${
               mapMode === 'world'
                 ? 'bg-[#141414] text-white'
                 : 'border border-[#d8d8d4] text-[#444] hover:border-[#141414]'
@@ -548,7 +548,7 @@ function TravelMapsSection({
               setMapMode('usa');
               setSelectedId('36');
             }}
-            className={`rounded-full px-4 py-1.5 text-[12px] transition-colors ${
+            className={`min-h-[36px] rounded-full px-4 py-1.5 text-[12px] transition-colors ${
               mapMode === 'usa'
                 ? 'bg-[#141414] text-white'
                 : 'border border-[#d8d8d4] text-[#444] hover:border-[#141414]'
@@ -603,7 +603,7 @@ function TravelMapsSection({
               key={place.id}
               type="button"
               onClick={() => setSelectedId(place.id)}
-              className={`rounded-full px-3.5 py-1 text-[12px] transition-colors ${
+              className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
                 isAct
                   ? 'bg-[#c1273d] text-white'
                   : hasPhotos
@@ -650,7 +650,7 @@ function TravelMapsSection({
                 className="group overflow-hidden rounded-xl border border-[#e6e6e2] bg-[#f7f7f5] text-left"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={ph.src}
                     alt={ph.caption}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -669,7 +669,7 @@ function TravelMapsSection({
 function ArchiveArtwork({ item }: { item: ArchiveItem }) {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#141414]">
-      <img
+      <img loading="lazy" decoding="async"
         src={item.bannerUrl}
         alt={item.title}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -684,7 +684,7 @@ function ArchiveArtwork({ item }: { item: ArchiveItem }) {
 function GalleryArtwork({ item }: { item: GalleryItem }) {
   if (item.imageUrl) {
     return (
-      <img
+      <img loading="lazy" decoding="async"
         src={item.imageUrl}
         alt={item.title}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -747,6 +747,7 @@ export default function App() {
   };
   const [page, setPage] = useState<SectionId>(getInitialPage);
   const [scrolled, setScrolled] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [timelineFilter, setTimelineFilter] = useState<TimelineFilter>('All');
   const [activeTimelineId, setActiveTimelineId] = useState<string>('c1');
@@ -806,7 +807,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHash);
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => { setScrolled(window.scrollY > 50); setShowBackToTop(window.scrollY > 600); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -1033,7 +1034,7 @@ export default function App() {
           type="button"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex flex-col gap-[5px] p-1 md:hidden"
+          className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
         >
           <span className={`h-[2px] w-6 transition-all duration-300 ${menuOpen ? 'translate-y-[7px] rotate-45 bg-white' : headerTheme.burger}`} />
           <span className={`h-[2px] w-6 transition-opacity duration-300 ${menuOpen ? 'opacity-0 bg-white' : headerTheme.burger}`} />
@@ -1070,7 +1071,7 @@ export default function App() {
       {page === 'home' && (
       <section
         id="home"
-        className="relative flex min-h-screen w-full flex-col justify-end overflow-hidden px-6 pb-16 pt-28 sm:px-10 md:justify-center"
+        className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-6 pb-24 pt-28 sm:px-10 sm:pb-16 md:justify-center"
         style={{
           background: 'linear-gradient(90deg, #621017 0%, #8e1920 55%, #a12026 100%)',
         }}
@@ -1081,6 +1082,7 @@ export default function App() {
           muted
           playsInline
           preload="auto"
+          poster="./hero-poster.jpg"
           onSeeked={handleSeeked}
           className="absolute inset-0 z-0 h-full w-full object-cover"
           style={{ objectPosition: '78% center', willChange: 'transform' }}
@@ -1092,11 +1094,11 @@ export default function App() {
 
         <div className="relative z-10 max-w-4xl">
           <h1
-            className="mb-2 tracking-tight text-white sm:mb-3"
+            className="mb-3 tracking-tight text-white sm:mb-3"
             style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(64px, 12vw, 156px)',
-              lineHeight: 0.92,
+              fontSize: 'clamp(52px, 14vw, 156px)',
+              lineHeight: 1.02,
             }}
           >
             I’m Rojal
@@ -1118,36 +1120,29 @@ export default function App() {
             <button
               type="button"
               onClick={() => scrollToSection('about')}
-              className="rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
             >
               About
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('projects')}
-              className="rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
             >
               Projects
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('gallery')}
-              className="rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
             >
               Gallery
             </button>
             <a
-              href="./Rojal_Rajkarnikar_Resume.pdf"
-              download
-              className="rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
-            >
-              Resume ↓
-            </a>
-            <a
               href="https://www.linkedin.com/in/rojal-rajkarnikar"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/80 bg-transparent px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-black"
             >
               LinkedIn ↗
             </a>
@@ -1236,7 +1231,7 @@ export default function App() {
                       key={tab}
                       type="button"
                       onClick={() => setTimelineFilter(tab)}
-                      className={`rounded-full px-3.5 py-1 text-[12px] transition-colors ${
+                      className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
                         timelineFilter === tab
                           ? 'bg-[#141414] text-white'
                           : 'border border-[#d8d8d4] text-[#444] hover:border-[#141414]'
@@ -1412,7 +1407,7 @@ export default function App() {
                   key={cat}
                   type="button"
                   onClick={() => setArchiveFilter(cat)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
+                  className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-[12px] transition-colors ${
                     archiveFilter === cat
                       ? 'bg-[#141414] text-white'
                       : 'border border-[#d8d8d4] text-[#444] hover:border-[#141414]'
@@ -1520,6 +1515,7 @@ export default function App() {
                     title="Green Vertical Dream - Windpower Nepal"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
+                    loading="lazy"
                     className="h-full w-full"
                   />
                 </div>
@@ -1546,6 +1542,7 @@ export default function App() {
                     title="World Environment Day. #OnlyOneEarth - Windpower Nepal"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
+                    loading="lazy"
                     className="h-full w-full"
                   />
                 </div>
@@ -1622,10 +1619,6 @@ export default function App() {
               A campaign, an analytics project, or a role you have in mind. Send a note.
             </p>
             <p className="mb-10 text-[14px] leading-relaxed text-white/70">
-              <a href="tel:+13142994880" className="underline underline-offset-4 hover:text-white">314-299-4880</a>
-              {' · '}
-              <a href="mailto:rajkarnikar.rojal@gmail.com" className="underline underline-offset-4 hover:text-white">rajkarnikar.rojal@gmail.com</a>
-              <br />
               <a href="https://www.linkedin.com/in/rojal-rajkarnikar" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">linkedin.com/in/rojal-rajkarnikar</a>
             </p>
             <span className="inline-block text-[54px] leading-none text-[#e04b5e]" aria-hidden="true">
@@ -1681,7 +1674,7 @@ export default function App() {
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="Alex Taylor"
-                      className="w-full border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder-white/30 outline-none transition-colors focus:border-white"
+                      className="w-full border-0 border-b border-white/20 bg-transparent pb-3 text-base text-white placeholder-white/30 outline-none transition-colors focus:border-white"
                       required
                     />
                   </div>
@@ -1695,7 +1688,7 @@ export default function App() {
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       placeholder="alex@example.com"
-                      className="w-full border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder-white/30 outline-none transition-colors focus:border-white"
+                      className="w-full border-0 border-b border-white/20 bg-transparent pb-3 text-base text-white placeholder-white/30 outline-none transition-colors focus:border-white"
                       required
                     />
                   </div>
@@ -1709,7 +1702,7 @@ export default function App() {
                     id="c-topic"
                     value={contactTopic}
                     onChange={(e) => setContactTopic(e.target.value)}
-                    className="w-full border-0 border-b border-white/20 bg-[#161616] pb-3 text-[15px] text-white outline-none transition-colors focus:border-white"
+                    className="w-full border-0 border-b border-white/20 bg-[#161616] pb-3 text-base text-white outline-none transition-colors focus:border-white"
                   >
                     <option value="">Select a topic</option>
                     <option value="Marketing Collaboration">Marketing Collaboration</option>
@@ -1729,7 +1722,7 @@ export default function App() {
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
                     placeholder="Tell me a little about your idea..."
-                    className="w-full resize-none border-0 border-b border-white/20 bg-transparent pb-3 text-[15px] text-white placeholder-white/30 outline-none transition-colors focus:border-white"
+                    className="w-full resize-none border-0 border-b border-white/20 bg-transparent pb-3 text-base text-white placeholder-white/30 outline-none transition-colors focus:border-white"
                     required
                   />
                 </div>
@@ -1772,7 +1765,7 @@ export default function App() {
           onClick={() => setSelectedArchive(null)}
         >
           <div
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#161616] text-white"
+            className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#161616] text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4">
@@ -1818,7 +1811,7 @@ export default function App() {
               </div>
 
               <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40 p-2">
-                <img
+                <img loading="lazy" decoding="async"
                   src={selectedArchive.bannerUrl}
                   alt={selectedArchive.title}
                   className="mx-auto max-h-[42vh] w-auto max-w-full rounded-lg object-contain"
@@ -1835,7 +1828,7 @@ export default function App() {
                       key={cu}
                       className="overflow-hidden rounded-xl border border-white/10 bg-white p-2"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={cu}
                         alt={`${selectedArchive.title} chart ${idx + 1}`}
                         className="mx-auto max-h-[65vh] w-auto max-w-full object-contain"
@@ -1894,12 +1887,12 @@ export default function App() {
           onClick={() => setSelectedGallery(null)}
         >
           <div
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#161616] text-white"
+            className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#161616] text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-1 items-center justify-center overflow-hidden bg-black/60 p-3 sm:p-5">
               {selectedGallery.imageUrl ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src={selectedGallery.imageUrl}
                   alt={selectedGallery.title}
                   className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain"
@@ -1925,6 +1918,17 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {showBackToTop && (
+        <button
+          type="button"
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-24 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#c1273d] text-xl text-white shadow-lg transition-transform hover:scale-105 sm:bottom-6"
+        >
+          ↑
+        </button>
       )}
 
       {toast && (
