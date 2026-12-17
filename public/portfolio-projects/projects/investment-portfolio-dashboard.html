@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investment Portfolio Dashboard — Rojal Rajkarnikar</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1c2b3a;background:#f6f8fa;line-height:1.6}
+a{color:#0e7c7b}header{background:#10243e;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:700}nav a{margin-left:16px;font-weight:500;opacity:.92}
+.hero{max-width:1100px;margin:0 auto;padding:56px 24px 24px}.hero h1{font-size:42px;margin:0 0 8px;color:#10243e}.hero p{font-size:18px;color:#42566b;max-width:760px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(16,36,62,.09)}.card img{width:100%;display:block}
+.card .b{padding:18px}.card h3{margin:4px 0 8px;color:#10243e}.tag{display:inline-block;background:#e6f2f2;color:#0e7c7b;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-block;background:#0e7c7b;color:#fff!important;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 6px 0 0}
+.btn.alt{background:#10243e}.banner{width:100%;border-radius:14px}.chart{width:100%;background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(16,36,62,.08);margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.kpi{background:#fff;border-top:4px solid #f2a541;border-radius:10px;padding:16px;box-shadow:0 3px 12px rgba(16,36,62,.07)}.kpi b{font-size:26px;color:#10243e;display:block}.kpi span{color:#5a6c7d;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(16,36,62,.07);margin:16px 0}
+th{background:#10243e;color:#fff;text-align:left;padding:10px 14px}td{padding:9px 14px;border-bottom:1px solid #e6edf2}
+.note{background:#fff8ec;border-left:4px solid #f2a541;padding:14px 18px;border-radius:8px}
+footer{background:#10243e;color:#dbe6f0;padding:36px 24px;margin-top:48px}footer a{color:#f2a541}.foot{max-width:1100px;margin:0 auto}
+code{background:#eef3f6;padding:1px 6px;border-radius:5px}h2{color:#10243e;margin-top:34px}</style></head><body>
+<header><a href="../index.html">Rojal Rajkarnikar</a><nav><a href="../projects/sql-data-cleaning.html">SQL Cleaning</a><a href="../projects/covid19-exploration.html">COVID-19</a><a href="../projects/tableau-dashboard.html">Tableau</a><a href="../projects/powerbi-dashboard.html">Power BI</a><a href="../projects/excel-sales-trend.html">Excel</a><a href="../projects/marketing-campaigns.html">Marketing</a><a href="../projects/investment-portfolio-dashboard.html">Stocks</a></nav></header><div class="wrap"><img class="banner" src="../assets/banner-stocks.png" alt="Investment Portfolio Dashboard — Google Sheets"><p><span class="tag">Google Sheets · Data &amp; Analytics</span></p><h1>Investment Portfolio Dashboard — Google Sheets</h1>
+<p>A live investment tracking dashboard built in Google Sheets for a 15-stock client-style portfolio. Current prices pull in automatically with <code>GOOGLEFINANCE</code>, and formulas calculate each holding's value, allocation, and gain/loss — summarized by sector and market-cap size so concentration and performance are visible at a glance.</p>
+<div class="kpis"><div class="kpi"><b>15</b><span>holdings tracked</span></div><div class="kpi"><b>+7.93%</b><span>total gain at prices saved in the file, Dec 2026</span></div><div class="kpi"><b>8</b><span>sectors represented</span></div><div class="kpi"><b>25.8%</b><span>largest sector: Financial Services</span></div></div>
+<h2>Goal</h2>
+<p>Replace manual price lookups with a self-updating tracker: enter the symbol, shares, and price paid once, and let the sheet do the rest — current value, weight in the portfolio, and performance per holding, sector, and cap size.</p>
+<h2>Tools &amp; method</h2>
+<p>Google Sheets with <code>GOOGLEFINANCE</code> for live prices; structured holdings table (symbol, company, sector, cap size, shares, price paid); formula columns for amount paid, total value, allocation, and gain/loss in dollars and percent; a summary range using <code>SUMIF</code> to roll allocation up by sector and cap size, feeding the allocation charts. Percentages below are at prices saved in the file, Dec 2026 — live prices move, so the sheet's numbers move with the market.</p>
+<img class="chart" src="../assets/stocks-allocation.png" alt="Allocation by sector and cap size">
+<h2>Findings</h2>
+<p><strong>Concentration:</strong> Financial Services is the largest sector at 25.8% of value, followed by Consumer Goods (21.1%) and Technology (16.4%) — the top three sectors are nearly two-thirds of the portfolio. By cap size it leans mid-cap: Mid Cap 48.8%, Large Cap 39.1%, Small Cap 12.1%.</p>
+<img class="chart" src="../assets/stocks-gainloss.png" alt="Gain and loss by holding">
+<table><tr><th>Strongest holdings</th><th>Gain</th><th>Weakest holdings</th><th>Loss</th></tr>
+<tr><td>JPM — JPMorgan Chase</td><td>+66.5%</td><td>RUN — Sunrun</td><td>-52.6%</td></tr>
+<tr><td>WSM — Williams-Sonoma</td><td>+66.1%</td><td>STAA — STAAR Surgical</td><td>-47.9%</td></tr>
+<tr><td>DOCU — DocuSign</td><td>+25.6%</td><td>DKNG — DraftKings</td><td>-37.9%</td></tr>
+<tr><td>MSFT — Microsoft</td><td>+19.0%</td><td>UNH — UnitedHealth</td><td>-35.0%</td></tr></table>
+<p>Nine of the 15 holdings are in gain and six are in loss, for a net +7.93% at saved prices. The two big winners (JPM and WSM, both up about two-thirds) carry the result, while the deepest losses sit in small positions — the dashboard makes that risk picture obvious, which is the point of tracking allocation next to performance.</p>
+<h2>Skills shown</h2>
+<p>Live-data integration (<code>GOOGLEFINANCE</code>), formula design, allocation and performance analysis, summary rollups with <code>SUMIF</code>, and dashboard visualization in Google Sheets.</p>
+<div class="note"><strong>Honest limits:</strong> this is a tracking and dashboard project, not investment advice. The sheet has no purchase dates, so no annualized return; no benchmark comparison and no dividend tracking yet — those are the natural next additions. Figures here are percentages and aggregated allocation only, at prices saved in the file, Dec 2026.</div>
+</div>
+<footer><div class="foot"><strong>Rojal Rajkarnikar</strong> · San Carlos, California, USA<br>
+Phone: <a href="tel:+13142994880">314-299-4880</a> · Email: <a href="mailto:rajkarnikar.rojal@gmail.com">rajkarnikar.rojal@gmail.com</a><br>
+LinkedIn: <a href="https://www.linkedin.com/in/rojal-rajkarnikar">linkedin.com/in/rojal-rajkarnikar</a> ·
+Portfolio: <a href="https://rojalrajkarnikar.github.io/rojal.github.io">rojalrajkarnikar.github.io/rojal.github.io</a></div></footer></body></html>

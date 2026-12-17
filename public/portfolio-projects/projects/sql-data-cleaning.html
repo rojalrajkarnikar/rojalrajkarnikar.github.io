@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Data Cleaning — Real Estate — Rojal Rajkarnikar</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1c2b3a;background:#f6f8fa;line-height:1.6}
+a{color:#0e7c7b}header{background:#10243e;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:700}nav a{margin-left:16px;font-weight:500;opacity:.92}
+.hero{max-width:1100px;margin:0 auto;padding:56px 24px 24px}.hero h1{font-size:42px;margin:0 0 8px;color:#10243e}.hero p{font-size:18px;color:#42566b;max-width:760px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(16,36,62,.09)}.card img{width:100%;display:block}
+.card .b{padding:18px}.card h3{margin:4px 0 8px;color:#10243e}.tag{display:inline-block;background:#e6f2f2;color:#0e7c7b;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-block;background:#0e7c7b;color:#fff!important;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 6px 0 0}
+.btn.alt{background:#10243e}.banner{width:100%;border-radius:14px}.chart{width:100%;background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(16,36,62,.08);margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.kpi{background:#fff;border-top:4px solid #f2a541;border-radius:10px;padding:16px;box-shadow:0 3px 12px rgba(16,36,62,.07)}.kpi b{font-size:26px;color:#10243e;display:block}.kpi span{color:#5a6c7d;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(16,36,62,.07);margin:16px 0}
+th{background:#10243e;color:#fff;text-align:left;padding:10px 14px}td{padding:9px 14px;border-bottom:1px solid #e6edf2}
+.note{background:#fff8ec;border-left:4px solid #f2a541;padding:14px 18px;border-radius:8px}
+footer{background:#10243e;color:#dbe6f0;padding:36px 24px;margin-top:48px}footer a{color:#f2a541}.foot{max-width:1100px;margin:0 auto}
+code{background:#eef3f6;padding:1px 6px;border-radius:5px}h2{color:#10243e;margin-top:34px}</style></head><body>
+<header><a href="../index.html">Rojal Rajkarnikar</a><nav><a href="../projects/sql-data-cleaning.html">SQL Cleaning</a><a href="../projects/covid19-exploration.html">COVID-19</a><a href="../projects/tableau-dashboard.html">Tableau</a><a href="../projects/powerbi-dashboard.html">Power BI</a><a href="../projects/excel-sales-trend.html">Excel</a><a href="../projects/marketing-campaigns.html">Marketing</a><a href="../projects/investment-portfolio-dashboard.html">Stocks</a></nav></header><div class="wrap"><img class="banner" src="../assets/banner-sql.png" alt="SQL Data Cleaning — Real Estate"><p><span class="tag">SQL · Sample data</span></p><h1>SQL Data Cleaning — Real Estate</h1>
+<p>A messy real-estate extract, cleaned end-to-end in SQL: duplicates removed, mixed date and currency formats parsed, city/property-type/address text standardized, and a derived price-per-square-foot field added. Nulls are kept as NULL and flagged, never invented.</p>
+<div class="kpis"><div class="kpi"><b>240</b><span>messy rows in</span></div><div class="kpi"><b>228</b><span>cleaned rows out</span></div><div class="kpi"><b>12</b><span>duplicate property IDs removed</span></div><div class="kpi"><b>$1,630,500</b><span>median sale price (sample)</span></div></div>
+<div class="note"><strong>Data label:</strong> sample housing data created for this project (Bay Area–style listings), clearly labeled in the file names. It demonstrates the cleaning workflow; it is not employer or MLS data.</div>
+<h2>What was wrong, and what the SQL does</h2>
+<table><tr><th>Issue in the messy file</th><th>Count</th><th>Fix in the SQL</th></tr><tr><td>Duplicate property_id rows</td><td>12</td><td>ROW_NUMBER() partitioned by property_id, keep first</td></tr><tr><td>Missing bedrooms / bathrooms</td><td>9 / 7</td><td>Profiled and kept NULL; flagged for follow-up</td></tr><tr><td>Missing lot size / year built / ZIP</td><td>14 / 6 / 5</td><td>Profiled and kept NULL</td></tr><tr><td>Currency stored as text ($1,250,000)</td><td>40 rows</td><td>Strip $ and commas, cast to NUMERIC</td></tr><tr><td>Four different date formats</td><td>35 rows</td><td>Parse to a single DATE column</td></tr><tr><td>City / property-type case & spacing</td><td>50 rows</td><td>TRIM + INITCAP, hyphen to space</td></tr><tr><td>Street suffix variants (Street/Avenue…)</td><td>18 rows</td><td>Normalize to St / Ave / Dr / Ln</td></tr></table>
+<img class="chart" src="../assets/housing-ppsf.png" alt="Median price per square foot by city">
+<img class="chart" src="../assets/housing-price-dist.png" alt="Sale price distribution">
+<h2>Cleaned sample: median price by city</h2>
+<table><tr><th>City</th><th>Properties</th><th>Median price</th><th>Median $/sq ft</th></tr><tr><td>Burlingame</td><td>44</td><td>$1,939,000</td><td>$1,254</td></tr><tr><td>San Carlos</td><td>36</td><td>$1,773,500</td><td>$1,140</td></tr><tr><td>Belmont</td><td>43</td><td>$1,548,000</td><td>$1,123</td></tr><tr><td>San Mateo</td><td>41</td><td>$1,700,000</td><td>$997</td></tr><tr><td>Redwood City</td><td>33</td><td>$1,526,000</td><td>$979</td></tr><tr><td>Foster City</td><td>31</td><td>$1,270,000</td><td>$937</td></tr></table>
+<p>Burlingame carries the highest median price per square foot in the sample ($1,254), Foster City the lowest ($937) — the kind of city-level comparison the cleaned table now supports reliably.</p>
+<h2>Files</h2><p>
+<a class="btn" href="../sql/01_sql_data_cleaning_real_estate.sql">SQL script</a>
+<a class="btn alt" href="../data/housing_messy_sample.csv">Messy sample CSV</a>
+<a class="btn alt" href="../data/housing_cleaned_sample.csv">Cleaned CSV</a></p></div>
+<footer><div class="foot"><strong>Rojal Rajkarnikar</strong> · San Carlos, California, USA<br>
+Phone: <a href="tel:+13142994880">314-299-4880</a> · Email: <a href="mailto:rajkarnikar.rojal@gmail.com">rajkarnikar.rojal@gmail.com</a><br>
+LinkedIn: <a href="https://www.linkedin.com/in/rojal-rajkarnikar">linkedin.com/in/rojal-rajkarnikar</a> ·
+Portfolio: <a href="https://rojalrajkarnikar.github.io/rojal.github.io">rojalrajkarnikar.github.io/rojal.github.io</a></div></footer></body></html>

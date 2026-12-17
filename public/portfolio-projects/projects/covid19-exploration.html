@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COVID-19 Data Exploration in SQL — Rojal Rajkarnikar</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1c2b3a;background:#f6f8fa;line-height:1.6}
+a{color:#0e7c7b}header{background:#10243e;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:700}nav a{margin-left:16px;font-weight:500;opacity:.92}
+.hero{max-width:1100px;margin:0 auto;padding:56px 24px 24px}.hero h1{font-size:42px;margin:0 0 8px;color:#10243e}.hero p{font-size:18px;color:#42566b;max-width:760px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(16,36,62,.09)}.card img{width:100%;display:block}
+.card .b{padding:18px}.card h3{margin:4px 0 8px;color:#10243e}.tag{display:inline-block;background:#e6f2f2;color:#0e7c7b;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-block;background:#0e7c7b;color:#fff!important;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 6px 0 0}
+.btn.alt{background:#10243e}.banner{width:100%;border-radius:14px}.chart{width:100%;background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(16,36,62,.08);margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.kpi{background:#fff;border-top:4px solid #f2a541;border-radius:10px;padding:16px;box-shadow:0 3px 12px rgba(16,36,62,.07)}.kpi b{font-size:26px;color:#10243e;display:block}.kpi span{color:#5a6c7d;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(16,36,62,.07);margin:16px 0}
+th{background:#10243e;color:#fff;text-align:left;padding:10px 14px}td{padding:9px 14px;border-bottom:1px solid #e6edf2}
+.note{background:#fff8ec;border-left:4px solid #f2a541;padding:14px 18px;border-radius:8px}
+footer{background:#10243e;color:#dbe6f0;padding:36px 24px;margin-top:48px}footer a{color:#f2a541}.foot{max-width:1100px;margin:0 auto}
+code{background:#eef3f6;padding:1px 6px;border-radius:5px}h2{color:#10243e;margin-top:34px}</style></head><body>
+<header><a href="../index.html">Rojal Rajkarnikar</a><nav><a href="../projects/sql-data-cleaning.html">SQL Cleaning</a><a href="../projects/covid19-exploration.html">COVID-19</a><a href="../projects/tableau-dashboard.html">Tableau</a><a href="../projects/powerbi-dashboard.html">Power BI</a><a href="../projects/excel-sales-trend.html">Excel</a><a href="../projects/marketing-campaigns.html">Marketing</a><a href="../projects/investment-portfolio-dashboard.html">Stocks</a></nav></header><div class="wrap"><img class="banner" src="../assets/banner-covid.png" alt="COVID-19 Data Exploration in SQL"><p><span class="tag">SQL · Real public data</span></p><h1>COVID-19 Data Exploration in SQL</h1>
+<p>SQL exploration of real COVID-19 data for six countries (US, India, Nepal, United Kingdom, Brazil, Germany): wave peaks, monthly new cases, case-fatality ratios, and vaccination coverage, using window functions and rolling averages.</p>
+<div class="kpis"><div class="kpi"><b>103.8M</b><span>US total cases by 2023-03-09</span></div><div class="kpi"><b>8,963</b><span>Nepal peak 7-day avg new cases (2021-05-12)</span></div><div class="kpi"><b>93.3%</b><span>Nepal max share with ≥1 dose (OWID)</span></div><div class="kpi"><b>6,858</b><span>rows in the shipped extract</span></div></div>
+<div class="note"><strong>Sources &amp; honesty note:</strong> cases/deaths from the Johns Hopkins CSSE global time series, 2020-01-22 to 2023-03-09 (JHU stopped updating this series on 2023-03-09, so totals are as of that date, not current). Vaccination share from Our World in Data. This is real public data, not sample data.</div>
+<img class="chart" src="../assets/covid-waves.png" alt="COVID-19 waves by country">
+<img class="chart" src="../assets/covid-totals-vacc.png" alt="Total cases and vaccination coverage">
+<h2>Totals as of 2023-03-09</h2>
+<table><tr><th>Country</th><th>Total cases</th><th>Total deaths</th><th>Case-fatality %</th><th>Peak 7-day avg new cases (date)</th></tr><tr><td>US</td><td>103,802,702</td><td>1,123,836</td><td>1.08%</td><td>806,963 (2022-01-15)</td></tr><tr><td>India</td><td>44,690,738</td><td>530,779</td><td>1.19%</td><td>391,232 (2021-05-08)</td></tr><tr><td>Germany</td><td>38,249,060</td><td>168,935</td><td>0.44%</td><td>229,484 (2022-03-24)</td></tr><tr><td>Brazil</td><td>37,076,053</td><td>699,276</td><td>1.89%</td><td>189,227 (2022-01-29)</td></tr><tr><td>United Kingdom</td><td>24,658,705</td><td>220,721</td><td>0.90%</td><td>197,998 (2022-02-01)</td></tr><tr><td>Nepal</td><td>1,001,154</td><td>12,020</td><td>1.20%</td><td>8,963 (2021-05-12)</td></tr></table>
+<p>India and Nepal peaked in May 2021 (Delta wave), while the US, UK, Brazil, and Germany peaked in early 2022 (Omicron) — visible directly in the wave chart and the peak-date query. Brazil shows the highest case-fatality ratio of the six (1.89%), Germany the lowest (0.44%); CFR reflects testing and reporting differences as well as outcomes, which the write-up calls out rather than over-claiming.</p>
+<h2>Files</h2><p><a class="btn" href="../sql/02_covid19_sql_exploration.sql">SQL exploration queries</a>
+<a class="btn alt" href="../data/covid19_extract_jhu_owid.csv">Data extract (CSV)</a></p></div>
+<footer><div class="foot"><strong>Rojal Rajkarnikar</strong> · San Carlos, California, USA<br>
+Phone: <a href="tel:+13142994880">314-299-4880</a> · Email: <a href="mailto:rajkarnikar.rojal@gmail.com">rajkarnikar.rojal@gmail.com</a><br>
+LinkedIn: <a href="https://www.linkedin.com/in/rojal-rajkarnikar">linkedin.com/in/rojal-rajkarnikar</a> ·
+Portfolio: <a href="https://rojalrajkarnikar.github.io/rojal.github.io">rojalrajkarnikar.github.io/rojal.github.io</a></div></footer></body></html>

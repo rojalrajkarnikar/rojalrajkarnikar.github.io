@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting - Rojal Rajkarnikar Portfolio</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var parts = path.split('/').filter(Boolean);
+        var last = parts.length ? parts[parts.length - 1] : '';
+        var routes = ['home', 'about', 'projects', 'archive', 'gallery', 'contact'];
+        var targetHash = routes.indexOf(last) !== -1 ? '#' + last : '#home';
+        var base = path.endsWith('/') ? path : path.slice(0, path.lastIndexOf('/') + 1);
+        window.location.replace(base + targetHash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
