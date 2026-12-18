@@ -1513,6 +1513,55 @@ export default function App() {
               </button>
             ))}
           </div>
+          {/* More posters on Canva (brought over from the old portfolio) */}
+          <div className="mt-16 border-t border-[#dededa] pt-12">
+            <div className="mb-8">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#666]">
+                Poster Collections
+              </p>
+              <h3
+                className="text-2xl tracking-[-0.02em] text-[#141414] sm:text-3xl"
+                style={{ fontFamily: 'var(--font-heading)' }}
+              >
+                More posters on Canva.
+              </h3>
+              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[#666]">
+                Full collections of social media posts and posters, made with Adobe Creative Suite and Canva. Click any collection to view them all.
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: 'Posters for Webster University', tag: 'Webster University', img: './images/gal_discover.jpg', href: 'https://www.canva.com/design/DAG_3GlHWr8/VrucegcGytPCkIlWdLkd6Q/view' },
+                { title: 'Latest Featured Posts & Designs', tag: 'Featured', img: './images/archive_stand_out.jpg', href: 'https://www.canva.com/design/DAG_3ROf_CM/4rGklZFD5TgkhRGml2kLCw/view' },
+                { title: 'Freelancing for a Client', tag: 'Clothing brand · USA', img: './images/gal_respect.jpg', href: 'https://www.canva.com/design/DAG_3RjY9oA/ixGdXuTlb1hD7sDsDNWzaw/view' },
+                { title: 'Renewable Energy Company, Nepal', tag: 'Clients in Nepal, USA & Australia', img: './images/gal_hammam.jpg', href: 'https://www.canva.com/design/DAG_3jZWyg0/yucSKTlZfCYI_6j5-9JZjw/view' },
+                { title: 'USAID Projects', tag: 'Disaster Risk Management', img: './images/archive_workshop.jpg', href: 'https://www.canva.com/design/DAG_3exjqOI/3HAPBYzASncEottAalkf9g/view' },
+                { title: 'WindPower Nepal & Muttha', tag: 'Renewable energy · Nepal', img: './images/gal_muttha_2022.jpg', href: 'https://www.canva.com/design/DAG_3S4xHuY/7oI8eCWHfc818T9zL2Yt_w/view' },
+              ].map((c) => (
+                <a
+                  key={c.href}
+                  href={c.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group overflow-hidden rounded-2xl border border-[#e6e6e2] bg-white text-left transition-colors hover:border-[#141414]/40"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden">
+                    <img src={c.img} alt={c.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                    <div>
+                      <span className="block text-[14px] font-medium text-[#141414]">{c.title}</span>
+                      <span className="text-[12px] text-[#777]">{c.tag}</span>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-[#141414] px-3 py-1 text-[12px] text-[#141414] transition-colors group-hover:bg-[#141414] group-hover:text-white">
+                      Show more ↗
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
           {/* Video & Social Work */}
           <div className="mt-16 border-t border-[#dededa] pt-12">
             <div className="mb-8">
